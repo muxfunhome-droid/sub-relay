@@ -47,6 +47,8 @@ class HtmlDetectionTests(unittest.TestCase):
     def test_detects_html(self):
         self.assertTrue(sub_relay.looks_like_html(b"<!DOCTYPE html><html>"))
         self.assertTrue(sub_relay.looks_like_html(b"\xef\xbb\xbf  <html>"))
+        self.assertTrue(sub_relay.looks_like_html(b"<body>login</body>"))
+        self.assertTrue(sub_relay.looks_like_html(b"<title>Sign in</title>"))
         self.assertFalse(sub_relay.looks_like_html(b"dmxlc3M6Ly8..."))
 
 

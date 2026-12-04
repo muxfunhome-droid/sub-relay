@@ -107,6 +107,8 @@ def looks_like_html(data: bytes) -> bool:
         head.startswith(b"<!doctype html")
         or head.startswith(b"<html")
         or head.startswith(b"<head")
+        or head.startswith(b"<body")
+        or head.startswith(b"<title")
     )
 
 
