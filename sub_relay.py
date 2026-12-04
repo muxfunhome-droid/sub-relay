@@ -583,9 +583,9 @@ class RelayServer(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, address: tuple[str, int], relay: Relay, default_user_agent: str):
+        super().__init__(address, RelayHandler)
         self.relay = relay
         self.default_user_agent = default_user_agent
-        super().__init__(address, RelayHandler)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
