@@ -442,7 +442,9 @@ def fetch_subscription(url: str, cookie_jar: Path, user_agent: str) -> FetchResu
             raise FetchError(f"subscription download failed: {reason}")
 
         lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
-        status_code = lines[0] if lines else "000"
+        if not lines:
+            raise FetchError("curl produced no status output (write-out failed)")
+        status_code = lines[0]
         content_type = lines[1] if len(lines) > 1 else ""
 
         if status_code in ("401", "403", "404"):

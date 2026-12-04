@@ -203,6 +203,17 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(result.data, body)
         self.assertEqual(self.jar.read_text(), "")
 
+    def test_empty_write_out_raises_clear_error(self):
+        def fake(command, **kwargs):
+            return subprocess.CompletedProcess(command, 0, stdout="\n", stderr="")
+
+        with mock.patch.object(sub_relay.subprocess, "run", side_effect=fake):
+            with self.assertRaises(sub_relay.FetchError) as ctx:
+                sub_relay.fetch_subscription(
+                    "https://example.com/sub", self.jar, "test-agent"
+                )
+        self.assertIn("no status output", str(ctx.exception))
+
 
 class CliTests(unittest.TestCase):
     def test_invalid_url_returns_error_instead_of_traceback(self):
