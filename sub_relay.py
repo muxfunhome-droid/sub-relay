@@ -203,11 +203,13 @@ class Config:
             raise UserError(f"cannot save config {self.path}: {exc}") from exc
 
     def add(self, url: str) -> Subscription:
+        """Add a subscription by URL, or return the existing entry for the
+        same URL. URLs are always stored canonical, so a duplicate is found by
+        its fingerprint and returned unchanged."""
         normalized = normalize_url(url)
         sid = subscription_id(normalized)
         for sub in self.subscriptions:
             if sub.id == sid:
-                sub.url = normalized
                 return sub
         sub = Subscription(id=sid, url=normalized, added=utc_now())
         self.subscriptions.append(sub)
@@ -238,6 +240,9 @@ class Config:
 
 
 def print_table(subs: list[Subscription]) -> None:
+    if not subs:
+        print("No saved subscriptions.")
+        return
     rows = [("ID", "HOST", "ADDED", "LAST USED")]
     for sub in subs:
         rows.append(
